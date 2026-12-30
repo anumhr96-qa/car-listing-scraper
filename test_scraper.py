@@ -37,3 +37,7 @@ def test_missing_field_does_not_crash():
 ])
 def test_to_number(text, expected):
     assert to_number(text) == expected
+
+
+def test_price_with_cents():
+    assert to_number("$21,500.00") == 21500

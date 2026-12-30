@@ -1,13 +1,14 @@
 """Read car name, price and miles from a saved dealer page."""
+import re
 from pathlib import Path
 
 from bs4 import BeautifulSoup
 
 
 def to_number(text):
-    """Turn '$21,500' into 21500. Return None if there are no digits."""
-    digits = "".join(ch for ch in text if ch.isdigit())
-    return int(digits) if digits else None
+    """Turn '$21,500.00' into 21500. Return None if there are no digits."""
+    match = re.search(r"\d[\d,]*", text)
+    return int(match.group().replace(",", "")) if match else None
 
 
 def read_text(card, selector):

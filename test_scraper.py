@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from scraper import parse_cars, to_number
+from scraper import parse_cars, save_csv, to_number
 
 PAGE = Path(__file__).with_name("sample_page.html")
 
@@ -41,3 +41,12 @@ def test_to_number(text, expected):
 
 def test_price_with_cents():
     assert to_number("$21,500.00") == 21500
+
+
+def test_save_csv(tmp_path):
+    path = tmp_path / "cars.csv"
+    save_csv([{"name": "Test Car", "price": None, "miles": 100}], path)
+    assert path.read_text(encoding="utf-8").splitlines() == [
+        "name,price,miles",
+        "Test Car,,100",
+    ]

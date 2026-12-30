@@ -1,4 +1,5 @@
 """Read car name, price and miles from a saved dealer page."""
+import csv
 import re
 from pathlib import Path
 
@@ -30,7 +31,16 @@ def parse_cars(html):
     return cars
 
 
+def save_csv(cars, path):
+    """Write the cars to a CSV file. A missing value becomes an empty cell."""
+    with open(path, "w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=["name", "price", "miles"])
+        writer.writeheader()
+        writer.writerows(cars)
+
+
 if __name__ == "__main__":
     page = Path(__file__).with_name("sample_page.html")
-    for car in parse_cars(page.read_text(encoding="utf-8")):
-        print(car)
+    cars = parse_cars(page.read_text(encoding="utf-8"))
+    save_csv(cars, "cars.csv")
+    print(f"Saved {len(cars)} cars to cars.csv")

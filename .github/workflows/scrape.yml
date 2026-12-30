@@ -1,0 +1,21 @@
+name: Test and scrape
+on: [push, workflow_dispatch]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Run tests
+        run: python -m pytest -v
+      - name: Scrape live site
+        run: python books_scraper.py
+      - name: Show first rows
+        run: head -n 11 books.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: books-csv
+          path: books.csv
